@@ -1,6 +1,6 @@
 from db import db
 from lib.normalize import normalize
-from lib.scoreCalculator import wordFrequencyScore
+from lib.scoreCalculator import wordFrequencyScore, documentLocationScore
 
 def query(search_query):
   result = []
@@ -14,10 +14,10 @@ def query(search_query):
     page = pages[i]
     
     scores["content"].append(wordFrequencyScore(page, search_query))
-    # scores["location"].append(get_doc_location_score(page, search_query))
+    scores["location"].append(documentLocationScore(page, search_query))
     
   normalize(scores["content"], False)
-  # normalize(scores["location"], True)
+  normalize(scores["location"], True)
   
   for i in range(len(pages)):
     page = pages[i]
@@ -26,16 +26,17 @@ def query(search_query):
       score = _calculateScore(scores, i)
       
       score_dic = {
-        "page": page,
-        "score": score
+       "title": page["title"],
+       "wordFreq_score": scores["content"][i],
+       "docLocation_score": scores["location"][i],
+        "total_score": score
       }
       
       result.append(score_dic)
       
-  result.sort(key=lambda x: x["score"], reverse=True)
+  result.sort(key=lambda x: x["total_score"], reverse=True)
   
   return result
   
-  
 def _calculateScore(scores, index):
-  return 1.0 * scores["content"][index]
+  return scores["content"][index] + 0.8 * scores["location"][index]

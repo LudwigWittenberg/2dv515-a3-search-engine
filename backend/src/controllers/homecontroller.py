@@ -1,10 +1,12 @@
 from fastapi import HTTPException
 from lib.error import Error
+from lib.query import query
 
 class HomeController:
-  def index(self):
+  def search(self, query_str, amount):
     try:
-      return { "message": "Hello from the controller"}
+      results = query(query_str)
+      return results[:amount]
     except Error as e:
       raise HTTPException(
         status_code=e.code or 500,

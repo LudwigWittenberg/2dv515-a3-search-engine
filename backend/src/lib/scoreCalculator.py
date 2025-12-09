@@ -9,11 +9,23 @@ def wordFrequencyScore(page, query):
   
   return score 
 
-# def documentLocationScore(self, page, query):
-  # query_words = query.split(" ")
-  # score = 0
+def documentLocationScore(page, query):
+  query_words = query.split(" ")
+  score = 0
   
-  # for query_word in query_words:
-  #   found = False
+  for query_word in query_words:
+    found = False
     
-  #   for i in range(len(page["words"])):
+    for i in range(len(page["words"])):
+      word = page["words"][i]
+      
+      if word == query_word:
+        score += i + 1
+        
+        found = True
+        break
+    
+    if not found:
+      score += 100_000
+  
+  return score

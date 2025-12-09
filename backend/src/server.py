@@ -5,10 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes.router import router
 from db import db
 from contextlib import asynccontextmanager
+from db.seed import seedDB
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await db.connect_to_database()
+    
+    seedDB()
     yield
     await db.close_database()
 
