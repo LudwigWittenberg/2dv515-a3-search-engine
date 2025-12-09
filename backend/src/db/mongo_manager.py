@@ -32,5 +32,4 @@ class MongoManager:
   
   def insert_pages(self, pages):
     page_collection = self.db['pages']
-    page_dicts = [{"title": p.title, "category": p.category, "words": p.words} for p in pages]
-    page_collection.insert_many(page_dicts)
+    page_collection.insert_many(pages)

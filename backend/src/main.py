@@ -1,7 +1,7 @@
 import os
 import asyncio
-from lib.page import Page
 from db import db
+from lib.hashMap import HashMap
 
 async def init():
   await db.connect_to_database()
@@ -29,10 +29,18 @@ for path in paths.items():
     file = open(docPath)
     file_content = file.read()
     
-    page = Page(title, category, file_content)
-    pages.append(page)
+    words = file_content.split(" ")
     
+    hashMap = HashMap(words)
     
+    page_dic = {
+      "title": title,
+      "categroy": category,
+      "words": file_content,
+      "hashMap": hashMap.generate_hashMap() 
+    }
+    
+    pages.append(page_dic)
     
 db.insert_pages(pages)
 
