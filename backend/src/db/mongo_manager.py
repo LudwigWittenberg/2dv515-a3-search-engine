@@ -11,21 +11,26 @@ class MongoManager:
   async def connect_to_database(self):
     logging.info("Connecting to MongoDB.")
     self.client = pymongo.MongoClient(os.getenv('DB_URL'))
-    self.db = self.client['clustering']
+    self.db = self.client['search_engine']
     logging.info("Connected to MongoDB.")
     
   async def close_database(self):
     self.client.close()
     logging.info("Closed connection with MongoDB.")    
     
-  def get_blogs(self):
-    blogs_collection = self.db['blogs']
-    blogs = list(blogs_collection.find())
+  def get_pages(self):
+    page_collection = self.db['pages']
+    pages = list(page_collection.find())
     
-    if len(blogs) == 0:
+    if len(pages) == 0:
       raise Error('No blogs found', 404)
       
-    for blog in blogs:
+    for blog in pages:
       blog['_id'] = str(blog['_id'])
       
-    return blogs
+    return pages
+  
+  def insert_pages(self, pages):
+    page_collection = self.db['pages']
+    page_dicts = [{"title": p.title, "category": p.category, "words": p.words} for p in pages]
+    page_collection.insert_many(page_dicts)
