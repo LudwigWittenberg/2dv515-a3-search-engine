@@ -11,7 +11,7 @@ class HashMap:
     return self.hashMap
       
   def _get_id_for_word(self, word):
-    if word in self.hashMap or word is " ":
+    if word in self.hashMap:
       return self.hashMap.get(word)
     else:
       id = len(self.hashMap)
