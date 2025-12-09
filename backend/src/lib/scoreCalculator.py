@@ -7,7 +7,7 @@ def wordFrequencyScore(page, query):
       if word == query_word:
         score += 1
   
-  return score 
+  return score
 
 def documentLocationScore(page, query):
   query_words = query.split(" ")

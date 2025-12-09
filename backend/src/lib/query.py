@@ -27,9 +27,9 @@ def query(search_query):
       
       score_dic = {
        "title": page["title"],
-       "wordFreq_score": scores["content"][i],
-       "docLocation_score": scores["location"][i],
-        "total_score": score
+       "wordFreq_score": round(scores["content"][i], 2),
+       "docLocation_score": round(0.8 * scores["location"][i], 2),
+        "total_score": round(score, 2)
       }
       
       result.append(score_dic)

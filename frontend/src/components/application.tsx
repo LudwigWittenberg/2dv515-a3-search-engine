@@ -23,7 +23,7 @@ export function Application() {
     getData()
   }
   return (
-    <div className='home'>
+    <div className="home">
       <SearchBar onSearch={onSearch} />
 
       <table>
@@ -40,9 +40,9 @@ export function Application() {
             data.map((page, idx) => (
               <tr key={idx}>
                 <td>{page.title}</td>
-                <td>{page.wordFreq_score.toFixed(2)}</td>
-                <td>{page.total_score.toFixed(2)}</td>
-                <td>{page.docLocation_score.toFixed(2)}</td>
+                <td>{page.total_score}</td>
+                <td>{page.wordFreq_score}</td>
+                <td>{page.docLocation_score}</td>
               </tr>
             ))}
         </tbody>
